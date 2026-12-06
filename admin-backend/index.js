@@ -18,7 +18,7 @@ const allowedOrigins = [
   "https://myavenza-admin.onrender.com"
 ];
 
-if(process.env.NODE_ENV === "test") {
+if (process.env.NODE_ENV === "test") {
   allowedOrigins.push("http://localhost:5173");
 }
 
@@ -39,12 +39,12 @@ app.use(express.json());
 app.use(cookieParser());
 
 // Routes
-app.get('/', (req, res) => {
-  res.send("Hello from Avenza server 👋");
-});
-
-app.get("/ping", (req, res) => {
-  res.send("Server is awake");
+app.get('/healthz', (req, res) => {
+  res.json(
+    {
+      status: "ok"
+    }
+  );
 });
 
 app.use('/api', productRouter);
