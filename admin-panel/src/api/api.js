@@ -35,7 +35,7 @@ export const addProduct = (data) =>
     }
   });
 
-export const getAllCategory = () => webApi.get('/category-list');
+export const getAllCategory = () => webApi.get('products/category-list');
 
 export const deleteProductById = ({ productId }) => adminApi.post("/delete-product", { productId });
 export const restoreProduct = ({ productId }) => adminApi.post("/restore-product", { productId });
@@ -68,8 +68,8 @@ export const updateStatus = ({ status, orderId }) => adminApi.patch(`/update-ord
 
 export const deleteOrder = ({ orderId }) => adminApi.delete(`/delete-order/${orderId}`);
 
-export const getOrdersById = ({ userId, limit, skip }) => webApi.get(`/get-orders?userId=${userId}&limit=${limit}&skip=${skip}`);
-export const getAddress = ({ userId }) => webApi.get(`/get-address?userId=${userId} `);
+export const getOrdersById = ({ userId, limit, skip }) => webApi.get(`orders/get-orders?userId=${userId}&limit=${limit}&skip=${skip}`);
+export const getAddress = ({ userId }) => webApi.get(`orders/get-address?userId=${userId} `);
 
 
 // {Auth APIs} 

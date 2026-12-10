@@ -79,16 +79,15 @@ function Products() {
     useEffect(() => {
         const getCategories = async () => {
             try {
-                setError("");
                 const res = await getAllCategory();
                 setCategories(res?.data);
             } catch (error) {
                 const msg = error?.response?.data?.message || error?.message || "Something went wrong !"
-                setError(msg);
+                console.error(msg);
             }
         }
         getCategories();
-    }, [setCategories])
+    }, [setCategories]);
 
     // {Fetch Products}
     useEffect(() => {
